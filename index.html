@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>BTS</title>
+        <meta name="description" content="「韓國男子音樂團體">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/style1.css">
+        <link rel="stylesheet" href="css/style2.css">
+
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <style>
+  /* 整體黑底與預設白字 */
+  body,
+  .abc345,
+  .members-dark,
+  footer {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  /* 導覽列改黑底白字 */
+  .navbar,
+  .navbar .nav-link,
+  .navbar .navbar-brand,
+  .dropdown-menu {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  .dropdown-item {
+    color: #ffffff !important;
+  }
+
+  .dropdown-item:hover {
+    background-color: #ff2a2a !important;
+    color: #ffffff !important;
+  }
+
+  /* 重要標題、連結、價格與強調字用紅色 */
+  h1, h2, h3,
+  a,
+  .text-danger,
+  .text-warning,
+  .text-success,
+  .text-info,
+  .members-dark p,
+  .members-dark .small {
+    color: #ff2a2a !important;
+  }
+
+  /* 成員名字維持純白 */
+  .members-dark h4 {
+    color: #ffffff !important;
+  }
+
+  /* 原本暗灰色的次要文字改亮白，避免在黑底看不見 */
+  .text-muted {
+    color: #f1f3f5 !important;
+  }
+
+  /* 搜尋按鈕改紅框紅字 */
+  .btn-outline-success {
+    color: #ff2a2a !important;
+    border-color: #ff2a2a !important;
+  }
+
+  .btn-outline-success:hover {
+    background-color: #ff2a2a !important;
+    color: #ffffff !important;
+  }
+
+  /* 表格邊框與文字 */
+ table {
+  border-collapse: collapse !important;
+  border: 1px solid #ffffff !important;
+}
+
+table th,
+table td {
+  border: 1px solid #ffffff !important;
+  background-color: #000000 !important;
+  padding: 10px !important;
+}
+
+table th {
+  color: #ff2a2a !important;
+}
+
+table td {
+  color: #ffffff !important;
+}
+          	/* 卡片懸停發光效果 */
+.abc345,
+.col-md-4 {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.abc345:hover,
+.col-md-4:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 18px rgba(255, 42, 42, 0.55);
+  border: 1px solid #ff2a2a;
+}
+          /* 成員照片閃閃發亮掃光效果 */
+  .abc345 .member-photo-shine {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    display: inline-block;
+  }
+
+  .abc345 .member-photo-shine img {
+    display: block;
+    transition: transform 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .abc345 .member-photo-shine::after {
+    content: "";
+    position: absolute;
+    top: -120%;
+    left: -120%;
+    width: 60%;
+    height: 300%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(255, 42, 42, 0.35) 75%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(25deg);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .abc345:hover .member-photo-shine img {
+    transform: scale(1.04);
+    filter: brightness(1.12) contrast(1.05);
+    box-shadow: 0 0 18px rgba(255, 42, 42, 0.65), 0 0 28px rgba(255, 255, 255, 0.25);
+  }
+
+  .abc345:hover .member-photo-shine::after {
+    opacity: 1;
+    animation: shineSweep 0.75s ease forwards;
+  }
+
+  @keyframes shineSweep {
+    0% {
+      top: -120%;
+      left: -120%;
+    }
+    100% {
+      top: 120%;
+      left: 140%;
+    }
+  }
+          /* 平滑捲動與照片成員點擊區 */
+html {
+  scroll-behavior: smooth;
+}
+
+.bts-group-map {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.bts-group-map img {
+  width: 100%;
+  display: block;
+}
+
+.bts-group-map .member-hotspot {
+  position: absolute;
+  top: 15%;
+  height: 75%;
+  text-decoration: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, border 0.2s ease;
+}
+
+.bts-group-map .member-hotspot span {
+  opacity: 0;
+  background-color: rgba(255, 42, 42, 0.9);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.bts-group-map .member-hotspot:hover {
+  background-color: rgba(255, 42, 42, 0.15);
+  border: 1px solid #ff2a2a;
+}
+
+.bts-group-map .member-hotspot:hover span {
+  opacity: 1;
+}
+/* 跳轉到特定成員時，整張卡片用紅色框框與紅光明顯標示 */
+[id^="member-"]:target,
+[id^="member-"]:target,
+[id^="member-"].member-active-jump {
+  outline: 2px solid #ff2a2a !important;
+  outline-offset: -2px;
+  background-color: rgba(255, 42, 42, 0.14) !important;
+  box-shadow: 0 0 22px rgba(255, 42, 42, 0.85), inset 0 0 12px rgba(255, 42, 42, 0.35) !important;
+  border-radius: 12px !important;
+  padding: 10px !important;
+  transition: all 0.3s ease !important;
+}
+
+[id^="member-"]:target h4::after,
+[id^="member-"].member-active-jump h4::after {
+  content: "  ← 選擇中";
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #ffffff;
+  background-color: #ff2a2a;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+@keyframes highlightMember {
+  0% {
+    outline: 2px solid #ff2a2a;
+    background-color: rgba(255, 42, 42, 0.16);
+    box-shadow: 0 0 22px rgba(255, 42, 42, 0.9), inset 0 0 12px rgba(255, 42, 42, 0.35);
+  }
+  75% {
+    outline: 2px solid rgba(255, 42, 42, 0.85);
+    background-color: rgba(255, 42, 42, 0.08);
+    box-shadow: 0 0 14px rgba(255, 42, 42, 0.55);
+  }
+  100% {
+    outline: 2px solid transparent;
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+</style>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.1/dist/umd/popper.min.js" integrity="sha384-W8fXfP3gkOKtndU4JGtKDvXbO53Wy8SZCQHczT5FMiiqmQfUpWbYdTil/SxwZgAN" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js" integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <header class="container">
+        <nav class="navbar navbar-expand-lg navbar-light bg789">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html"><img src="pictures/333.webp" width="50" height="50"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+            <div class="collapse navbar-collapse" id="navbarScroll">
+                <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">首頁</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
+                            <li><a class="dropdown-item" href="#a1">BTS</a></li>
+                            <li><a class="dropdown-item" href="#a2">成員介紹</a></li>                        
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="shop.html" target="_blank">商品</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">聯絡</a>
+                    </li>
+                    
+                   
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+            </div>
+        </nav>
+        <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="pictures/123.webp" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="pictures/456.jpg" class="d-block w-100" alt="...">
+                </div>
+                <div class="carousel-item">
+                    <img src="pictures/789.jpg" class="d-block w-100" alt="...">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>    
+        </header>
+        <div class="container mt-5 mb-5 abc345">
+            <div class="row">
+                <div class="col-md-6 abc345">
+                    <h1 id="a1">BTS防彈少年團</h1>
+                    出道日期:2013年6月13日
+                    <p id="b1">是一支成立於2010年的韓國男子音樂團體，由Jin、SUGA、j-hope、RM、Jimin、V、Jung Kook共7名成員組成。原本被定位為嘻哈團體的防彈少年團，在音樂風格已經逐漸融合多種流派，其中歌詞側重於心理健康、學齡青年和成年後的煩惱、迷惘、對愛自己的探索、個人主義，以及獲得榮譽和認可的影響等主題，而專輯和相關作品則參考文學、哲學和心理學概念，並包括平行時空的世界觀。</p>
+                    <a href="https://www.youtube.com/watch?v=rBG5L7UsUxA">出道作品〈No More Dream〉</a>
+                <h2>正規專輯</h2>
+                </div>
+               <div class="col-md-6 abc345">
+  <div class="bts-group-map">
+    <img src="pictures/222.webp" alt="BTS 團體合照" class="img-fluid">
+
+    <a href="#member-jimin" class="member-hotspot" style="left: 11%; width: 11%;" title="查看 Jimin 介紹"><span>Jimin</span></a>
+    <a href="#member-jungkook" class="member-hotspot" style="left: 22%; width: 11%;" title="查看 Jung Kook 介紹"><span>Jung Kook</span></a>
+    <a href="#member-jhope" class="member-hotspot" style="left: 33%; width: 11%;" title="查看 j-hope 介紹"><span>j-hope</span></a>
+    <a href="#member-rm" class="member-hotspot" style="left: 44%; width: 12%;" title="查看 RM 介紹"><span>RM</span></a>
+    <a href="#member-jin" class="member-hotspot" style="left: 67%; width: 11%;" title="查看 Jin 介紹"><span>Jin</span></a>
+    <a href="#member-suga" class="member-hotspot" style="left: 56%; width: 11%;" title="查看 SUGA 介紹"><span>SUGA</span></a>
+    <a href="#member-v" class="member-hotspot" style="left: 78%; width: 11%;" title="查看 V 介紹"><span>V</span></a>
+  </div>
+  <p style="color: #ff2a2a; font-size: 13px; margin-top: 6px; text-align: center;">▲ 點擊照片中的成員，可直接跳轉至下方個人介紹</p>
+</div>
+                <table class="col-md-6 mt-5">
+                   <tr>
+    <th></th>
+     <td>《DARK & WILD》<br>
+       <a href="https://zh.wikipedia.org/wiki/DARK_%26_WILD" target="_blank">維基百科</a>
+     </td>
+    <td>《WINGS》</td>
+    <td>《LOVE YOURSELF 轉 'Tear'》</td>
+    <td>《MAP OF THE SOUL : 7》</td>
+    <td>《ARIRANG》
+     <a href="https://maps.app.goo.gl/sB5cNbnE9z9PkbVE7" target="_blank">google map</a>
+    </td>
+  </tr>
+  <tr>
+    <th>發行日期</th>
+    <td>2014年8月20日</td>
+    <td>2016年10月10日</td>
+    <td>2018年5月18日</td>
+    <td>2020年2月21日</td>
+    <td>2026年3月20日</td>
+  </tr>
+  <tr>
+    <th>銷量</th>
+    <td>606,261+</td>
+    <td>1,505,245+</td>
+    <td>3,099,770+ </td>
+    <td>5,014,889+</td>
+    <td>4,170,000+</td>
+  </tr>
+                </table>
+                <div class="col-md-6 mt-5"> <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3682.9566486431636!2d120.28273557530163!3d22.61809397945948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e03000de90e19%3A0x51f81506b45d02e0!2zQlRT5ouN54Wn6JmV!5e0!3m2!1szh-TW!2stw!4v1796701566163!5m2!1szh-TW!2stw" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="img-fluid"></iframe>
+                </div>
+            </div>    
+        </div> 
+ <div class="container my-5 members-dark">
+  <div class="row cde567">
+    <div class="col-12 mb-4">
+      <h2 id="a2">成員介紹</h2>
+    </div>
+
+    <!-- RM -->
+    <div class="col-md-6 mb-4" id="member-rm">
+      <div class="d-flex align-items-center">
+        <img src="pictures/11683.jpg" width="180" height="180" class="rounded me-3" style="object-fit: cover;">
+        <div>
+          <h4>RM 金南俊</h4>
+          <p class="mb-1">1994年9月12日 / 隊長、主rapper</p>
+          <p class="mb-0 small">《Indigo》《Right Place, Wrong Person》</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- JIN -->
+    <div class="col-md-6 mb-4" id="member-jin">
+      <div class="d-flex align-items-center">
+        <img src="pictures/11687.jpg" width="180" height="180" class="rounded me-3" style="object-fit: cover;">
+        <div>
+          <h4>JIN 金碩珍</h4>
+          <p class="mb-1">1992年12月4日 / 副唱、門面</p>
+          <p class="mb-0 small">《Happy》《Echo》《The Astronaut》</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUGA -->
+    <div class="col-md-6 mb-4" id="member-suga">
+      <div class="d-flex align-items-center">
+        <img src="pictures/11684.jpg" width="180" height="180" class="rounded me-3" style="object-fit: cover;">
+        <div>
+          <h4>SUGA 閔玧其</h4>
+          <p class="mb-1">1993年3月9日 / 領rapper</p>
+          <p class="mb-0 small">《Agust D》《D-DAY》《People Pt.2 》</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- J-HOPE -->
+    <div class="col-md-6 mb-4" id="member-jhope">
+      <div class="d-flex align-items-center">
+        <img src="pictures/11686.jpg" width="180" height="180" class="rounded me-3" style="object-fit: cover;">
+        <div>
+          <h4>J-HOPE 鄭號錫</h4>
+          <p class="mb-1">1994年2月18日 / 主舞、副rapper</p>
+          <p class="mb-0 small">《Jack in the Box》《HOPE ON THE STREET VOL.1》</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- JIMIN -->
+    <div class="col-md-6 mb-4" id="member-jimin">
+      <div class="d-flex align-items-center">
+        <img src="pictures/11685.jpg" width="180" height="180" class="rounded me-3" style="object-fit: cover;">
+        <div>
+          <h4>JIMIN 朴智旻</h4>
+          <p class="mb-1">1995年10月13日 / 主舞、領唱</p>
+          <p class="mb-0 small">《FACE》《MUSE》《Who》</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- V -->
+    <div class="col-md-6 mb-4" id="member-v">
+      <div class="d-flex align-items-center">
+        <img src="pictures/11682.jpg" width="180" height="180" class="rounded me-3" style="object-fit: cover;">
+        <div>
+          <h4>V 金泰亨</h4>
+          <p class="mb-1">1995年12月30日 / 副唱</p>
+          <p class="mb-0 small">《Layover》《FRI(END)S》《Winter Ahead》</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- JUNGKOOK -->
+    <div class="col-md-6 mb-4" id="member-jungkook">
+      <div class="d-flex align-items-center">
+        <img src="pictures/11681.jpg" width="180" height="180" class="rounded me-3" style="object-fit: cover;">
+        <div>
+          <h4>JUNGKOOK 田柾國</h4>
+          <p class="mb-1">1997年9月1日 / 主唱、領舞、副rapper</p>
+          <p class="mb-0 small">《GOLDEN》《Seven》《3D》</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5">
+                    <ol>
+                     <li><a href="https://youtu.be/b4iVv91Z6lY?si=aNy7nTRGAiboJwPH">BTS (방탄소년단) ‘SWIM’ Official MV</a></li>
+                     <li><a href="https://youtu.be/diBO0gMuTXo?si=hg7LmZKTnpM7y9nN">BTS (방탄소년단) 'Hooligan' Official MV</a></li>
+                     <li><a href="https://youtu.be/_gyultVTesk?si=bEPS0wuHIS_L6WtE">BTS (방탄소년단) '2.0' Official MV</a></li>
+                    </ol>
+                </div>
+                 <div class="col-md-6">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/GuPhSLBYOeg?si=XzysZW7nuSZ0-zdB" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+        
+    <footer class="footer-16371 bg-dar">
+      <div class="cl-container">
+        <div class="cl-row cl-justify-content-center">
+          <div class="cl-col-md-9 cl-text-center">
+            <div class="footer-site-logo cl-mb-4">
+              <a href="#">BTS</a>
+            </div>
+            <ul class="cl-list-unstyled nav-links cl-mb-5">
+              <li><a href="index.html">首頁</a></li>
+              <li><a href="shop.html">商品</a></li>
+              <li><a href="contact.html">聯絡</a></li>
+            </ul>
+
+            <div class="social cl-mb-4">
+              <h3>Stay in touch</h3>
+              <ul class="cl-list-unstyled">
+                <li class="in"><a href="#"><span class="icon-instagram"><svg class="cl-icon" viewBox="0 0 878 1024" style="vertical-align:-0.0625em" aria-hidden="true" focusable="false"><g transform="translate(0,960) scale(1,-1)"><path d="M585 439Q585 499 542.0 542.0Q499 585 439 585Q378 585 335.5 542.0Q293 499 293 439Q293 378 335.5 335.5Q378 293 439 293Q499 293 542.0 335.5Q585 378 585 439ZM664 439Q664 392 646 351Q629 310 598.5 279.5Q568 249 527 231Q486 214 439 214Q392 214 351 231Q310 249 279.5 279.5Q249 310 231 351Q214 392 214 439Q214 486 231 527Q249 568 279.5 598.5Q310 629 351 646Q392 664 439 664Q486 664 527 646Q568 629 598.5 598.5Q629 568 646 527Q664 486 664 439ZM726 673Q726 651 710.5 636.0Q695 621 673 621Q651 621 636.0 636.0Q621 651 621 673Q621 695 636.0 710.5Q651 726 673 726Q695 726 710.5 710.5Q726 695 726 673ZM439 799Q415 799 380 799Q344 800 307.0 798.5Q270 797 236 794Q202 790 180 781Q165 775 153.0 767.5Q141 760 130 748Q118 736 110.5 724.5Q103 713 97 698Q88 676 84 642Q80 608 79.0 571.0Q78 534 78 498Q79 463 79 439Q79 415 78 380Q78 344 79.0 307.0Q80 270 84 236Q88 202 97 180Q103 165 110.5 153.0Q118 141 130 130Q141 118 153.0 110.5Q165 103 180 97Q202 88 236 84Q270 80 307.0 79.0Q344 78 380 78Q415 79 439 79Q463 79 498 78Q534 78 571.0 79.0Q608 80 642 84Q676 88 698 97Q713 103 724.5 110.5Q736 118 748 130Q760 141 767.5 153.0Q775 165 781 180Q790 202 794 236Q797 270 798.5 307.0Q800 344 799 380Q799 415 799 439Q799 463 799 498Q800 534 798.5 571.0Q797 608 794 642Q790 676 781 698Q775 713 767.5 724.5Q760 736 748 748Q736 760 724.5 767.5Q713 775 698 781Q676 790 642 794Q608 797 571.0 798.5Q534 800 498 799Q463 799 439 799ZM878 439Q878 393 877.5 348.0Q877 303 875 258Q872 205 857.5 158.5Q843 112 804 74Q765 35 719.0 20.0Q673 5 620 3Q575 0 529.5 0.0Q484 0 439 0Q393 0 348.0 0.0Q303 0 258 3Q205 5 158.5 20.0Q112 35 74 74Q35 112 20.0 158.5Q5 205 3 258Q0 303 0.0 348.0Q0 393 0 439Q0 484 0.0 529.5Q0 575 3 620Q5 673 20.0 719.0Q35 765 74 804Q112 843 158.5 857.5Q205 872 258 875Q303 877 348.0 877.5Q393 878 439 878Q484 878 529.5 877.5Q575 877 620 875Q673 872 719.0 857.5Q765 843 804 804Q843 765 857.5 719.0Q872 673 875 620Q877 575 877.5 529.5Q878 484 878 439Z"/></g></svg></span></a></li>
+                <li class="fb"><a href="#"><span class="icon-facebook"><svg class="cl-icon" viewBox="0 0 602 1024" style="vertical-align:-0.0625em" aria-hidden="true" focusable="false"><g transform="translate(0,960) scale(1,-1)"><path d="M548 944V793H458Q406 793 390.5 770.0Q375 747 375 711V603H542L520 434H375V0H200V434H54V603H200V727Q200 782 216 823Q232 865 260.5 893.5Q289 922 329 936Q369 951 418 951Q464 951 500.0 948.5Q536 946 548 944Z"/></g></svg></span></a></li>
+                <li class="tw"><a href="#"><span class="icon-twitter"><svg class="cl-icon" viewBox="0 0 951 1024" style="vertical-align:-0.0625em" aria-hidden="true" focusable="false"><g transform="translate(0,960) scale(1,-1)"><path d="M926 718Q907 690 883.5 666.0Q860 642 833 622Q834 616 834.0 610.0Q834 604 834 598Q834 507 799 413Q765 320 698.5 244.5Q632 169 534 121Q436 73 309 73Q230 73 158.0 95.0Q86 117 25 156Q36 155 47.0 154.5Q58 154 70 154Q134 154 192.5 174.5Q251 195 299 233Q238 234 191.0 270.0Q144 306 126 361Q135 359 143.5 358.5Q152 358 161 358Q174 358 186.0 359.5Q198 361 210 364Q146 377 104.0 427.5Q62 478 62 545V547Q80 537 101.0 531.0Q122 525 145 524Q108 549 85.5 589.5Q63 630 63 678Q63 703 69.5 726.5Q76 750 88 771Q122 729 164 695Q206 660 254.5 635.0Q303 610 357 596Q411 581 469 578Q466 588 465.0 598.5Q464 609 464 620Q464 696 518.0 750.5Q572 805 649 805Q688 805 723.0 789.0Q758 773 783 746Q815 752 844.5 763.5Q874 775 901 791Q890 759 869.0 732.5Q848 706 819 689Q847 692 874.0 699.5Q901 707 926 718Z"/></g></svg></span></a></li>
+                <li class="pin"><a href="#"><span class="icon-pinterest"><svg class="cl-icon" viewBox="0 0 878 1024" style="vertical-align:-0.0625em" aria-hidden="true" focusable="false"><g transform="translate(0,960) scale(1,-1)"><path d="M878 439Q878 348 843 268Q809 188 749.5 128.5Q690 69 610 35Q530 0 439 0Q406 0 375.0 4.5Q344 9 314 18Q327 38 339.5 62.5Q352 87 359 112Q359 112 364.5 134.5Q370 157 390 233Q401 211 431.0 194.5Q461 178 497 178Q549 178 593 200Q637 223 668.0 263.5Q699 304 717 359Q734 414 734 479Q734 527 714 573Q694 618 657.5 653.0Q621 688 570 709Q518 730 455 730Q377 730 319 705Q260 680 221.0 640.0Q182 600 162 551Q142 503 142 456Q142 399 164.0 353.0Q186 307 232 288Q239 285 245.5 288.0Q252 291 254 299Q255 305 258.0 316.5Q261 328 263 334Q265 343 264.0 347.5Q263 352 257 359Q243 375 235.0 395.5Q227 416 227 445Q227 487 242 525Q257 563 285.5 592.0Q314 621 354 638Q393 655 443 655Q532 655 579.0 607.0Q626 559 626 487Q626 392 587.5 323.0Q549 254 487 254Q453 254 431.5 278.5Q410 303 418 338Q428 380 442.5 422.0Q457 464 457 494Q457 521 442.0 540.5Q427 560 397 560Q362 560 337.5 527.5Q313 495 313 446Q313 446 314.5 422.0Q316 398 327 377Q291 224 280.5 181.0Q270 138 270 138Q264 113 263.0 86.5Q262 60 263 37Q205 62 156 103Q108 144 73.5 196.0Q39 248 19 310Q0 371 0 439Q0 530 34 610Q69 690 128.5 749.5Q188 809 268 843Q348 878 439 878Q530 878 610 843Q690 809 749.5 749.5Q809 690 843 610Q878 530 878 439Z"/></g></svg></span></a></li>
+                <li class="dr"><a href="#"><span class="icon-dribbble"><svg class="cl-icon" viewBox="0 0 878 1024" style="vertical-align:-0.0625em" aria-hidden="true" focusable="false"><g transform="translate(0,960) scale(1,-1)"><path d="M585 94Q583 106 578 133Q572 160 562.5 197.0Q553 234 539 281Q525 327 505 378Q505 378 504.0 378.0Q503 378 503 378Q503 378 467 363Q431 349 382.5 319.5Q334 290 285 246Q236 202 209 143Q206 146 203.0 148.0Q200 150 200 150Q249 110 310.0 87.0Q371 64 439 64Q478 64 514.5 72.0Q551 80 585 94ZM479 441Q473 456 465.0 472.0Q457 488 449 504Q377 482 308 471Q240 460 186.5 455.5Q133 451 100 451Q67 451 65 451Q64 448 64.0 445.0Q64 442 64 439Q64 367 89.5 302.5Q115 238 160 189Q198 257 251 304Q303 351 350.5 380.5Q398 410 431 423Q465 436 465 436Q468 437 472.0 438.0Q476 439 479 441ZM418 562Q369 648 326.0 710.5Q283 773 279 778Q240 759 206 732Q172 706 145.5 672.0Q119 638 100 599Q81 560 72 516Q76 516 105 516Q134 517 181.0 521.0Q228 525 290 535Q351 544 418 562ZM809 379Q803 381 734.5 395.5Q666 410 575 396Q612 294 629.0 219.5Q646 145 649 128Q712 170 754.0 235.5Q796 301 809 379ZM349 803Q349 803 348.5 803.0Q348 803 348 802Q348 802 348.5 802.5Q349 803 349 803ZM686 720Q637 764 573.5 789.0Q510 814 439 814Q416 814 394.0 811.0Q372 808 350 803Q355 797 399.0 735.0Q443 673 491 585Q597 624 641.0 671.5Q685 719 686 720ZM814 443Q813 509 790.5 569.0Q768 629 729 677Q728 676 679.0 625.0Q630 574 519 529Q526 515 532.5 501.5Q539 488 545 474Q547 470 548.5 465.0Q550 460 553 455Q601 461 647 460Q693 459 729.5 455.5Q766 452 789 447Q812 443 814 443ZM878 439Q878 348 843 268Q809 188 749.5 128.5Q690 69 610 35Q530 0 439 0Q348 0 268 35Q188 69 128.5 128.5Q69 188 34 268Q0 348 0 439Q0 530 34 610Q69 690 128.5 749.5Q188 809 268 843Q348 878 439 878Q530 878 610 843Q690 809 749.5 749.5Q809 690 843 610Q878 530 878 439Z"/></g></svg></span></a></li>
+              </ul>
+            </div>
+
+            <div class="copyright">
+              <p class="cl-mb-0"><small>&copy; ctaye2026. All Rights Reserved.</small></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </footer>
+      <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const hotspots = document.querySelectorAll(".bts-group-map .member-hotspot");
+    const sectionHeader = document.getElementById("a2") || document.querySelector(".members-dark");
+
+    hotspots.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href");
+        const targetCard = targetId ? document.querySelector(targetId) : null;
+
+        if (sectionHeader && targetCard) {
+          e.preventDefault();
+
+          // 更新網址雜湊值，讓 :target 樣式能觸發「← 選擇中」與發光
+         history.replaceState(null, "", window.location.pathname + window.location.search);
+
+          // 清除先前的高亮狀態並重新觸發動畫
+          document.querySelectorAll('[id^="member-"]').forEach(function (el) {
+            el.classList.remove("member-active-jump");
+          });
+          void targetCard.offsetWidth;
+          targetCard.classList.add("member-active-jump");
+
+          // 捲動到「成員介紹」區塊上方，保留一點上方留白（像圖一的構圖）
+          const topPos = sectionHeader.getBoundingClientRect().top + window.scrollY - 24;
+          window.scrollTo({
+            top: Math.max(0, topPos),
+            behavior: "smooth"
+          });
+        }
+      });
+    });
+  });
+</script>
+    </body>
+</html>
